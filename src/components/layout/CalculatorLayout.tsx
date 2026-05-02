@@ -32,7 +32,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 // import { useSession } from "@/hooks/useSession";
 // import { RButton } from "@/components/nav/Button";
 import useWindowSize from "@/hooks/useWindowSize";
-import Footer from "../nav/Footer";
+import PageLayout from "./PageLayout";
 
 const QontoConnector = styled(StepConnector)(({}) => ({
   [`&.${stepConnectorClasses.alternativeLabel}`]: {
@@ -244,7 +244,7 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
   );
 
   return (
-    <div className="overflow-x-hidden min-h-screen bg-[#F0F0F0]">
+    <PageLayout>
       {isMobile ? (
         <>
         <div className="flex flex-col min-h-screen w-full">
@@ -330,7 +330,6 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
           )}
           <Box sx={{ mt: 2, px: 2 }}>{children}</Box>
         </div>
-        <Footer />
         </>
       ) : (
         <>
@@ -388,10 +387,9 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
           </div>
         </div>
         </div>
-        <Footer />
       </>
       )}
-    </div>
+    </PageLayout>
   );
 };
 

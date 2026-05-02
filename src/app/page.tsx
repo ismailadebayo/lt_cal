@@ -23,7 +23,7 @@ import DashboardIcon from "@mui/icons-material/Dashboard";
 import CalculateIcon from "@mui/icons-material/Calculate";
 import EventIcon from "@mui/icons-material/Event";
 import MetricCard from "@/components/ui/metricCard";
-import Footer from "@/components/nav/Footer";
+import PageLayout from "@/components/layout/PageLayout";
 
 const DashboardPage = () => {
   const router = useRouter();
@@ -277,9 +277,8 @@ const DashboardPage = () => {
     //   </div>
     // </div>
 
-    <div className="min-h-screen w-full bg-[#F0F0F0]">
-      <div className="flex flex-col min-h-screen">
-        <div className="w-full max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
+    <PageLayout>
+      <div className="w-full max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
         <Navbar
           isMobile={isNavMobile}
           onMenuClick={toggleDrawer(true)}
@@ -366,10 +365,8 @@ const DashboardPage = () => {
             </div>
           </div>
         </main>
-        </div>
       </div>
-        <Footer />
-    </div>
+    </PageLayout>
   );
 };
 
