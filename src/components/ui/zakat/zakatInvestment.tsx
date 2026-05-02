@@ -76,7 +76,7 @@ const ZakatInvestment: React.FC<ZakatInvestmentProps> = ({
         <Image
           width={323.24}
           height={414}
-          src="/assets/images/zakatLotus.png"
+          src="https://cdn.builder.io/api/v1/image/assets%2Feeba54f733b34510bb51f7c9e26c3e34%2F0f49bd83ee3a4f09950d941996ad85a7?format=webp&width=800&height=1200"
           alt="ZAKAT"
           className="max-w-[450px] lg:w-[800px] mb-9 rounded-xl"
         />

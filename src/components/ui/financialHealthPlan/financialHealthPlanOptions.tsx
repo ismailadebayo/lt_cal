@@ -29,7 +29,7 @@ const FinancialHealthPlanOptions: React.FC<FinancialHealthPlanOptionsProps> = ({
         <Image
           width={350}
           height={230}
-          src="/assets/images/FinancialHealthReal.jpeg"
+          src="https://cdn.builder.io/api/v1/image/assets%2Feeba54f733b34510bb51f7c9e26c3e34%2F412e7217d0a34102b45f5fffe0510728?format=webp&width=800&height=1200"
           alt="Financial Health Plan"
           className="max-w-[450px] lg:w-[800px] rounded-xl object-contain border-0 rounded-xl"
         />
