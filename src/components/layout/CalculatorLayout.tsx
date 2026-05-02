@@ -335,7 +335,7 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
       ) : (
         <>
         <div className="flex flex-col items-center w-full">
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
             <Navbar
               isMobile={false}
               onMenuClick={toggleDrawer(true)}

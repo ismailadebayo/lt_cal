@@ -279,7 +279,7 @@ const DashboardPage = () => {
 
     <div className="min-h-screen w-full bg-[#F0F0F0]">
       <div className="flex flex-col min-h-screen">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
         <Navbar
           isMobile={isNavMobile}
           onMenuClick={toggleDrawer(true)}
