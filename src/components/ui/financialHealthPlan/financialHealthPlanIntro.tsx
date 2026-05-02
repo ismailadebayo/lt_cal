@@ -25,7 +25,7 @@ const FinancialHealthPlanIntro: React.FC<FinancialHealthPlanIntroProps> = ({
           <Image
             width={350}
             height={314}
-            src="/assets/images/FinancialHealthReal.jpeg"
+            src="https://cdn.builder.io/api/v1/image/assets%2Feeba54f733b34510bb51f7c9e26c3e34%2Fd900d71df8ba4164be2de9869b753c52?format=webp&width=800&height=1200"
             alt="Financial Health Plan"
             className="max-w-[450px] lg:w-[800px] mb-9 rounded-xl object-contain border-0 rounded-xl"
           />
