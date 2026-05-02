@@ -46,8 +46,8 @@ const Navbar = ({
 
   if (isMobile) {
     return (
-      <nav className="flex items-center justify-between w-full py-4">
-        <div className="flex items-center gap-3">
+      <nav className="flex items-center justify-between w-full px-4 py-4 bg-white shadow-sm">
+        <div className="flex items-center gap-4">
           <MenuIcon
             onClick={onMenuClick}
             className="cursor-pointer text-gray-700"
@@ -67,7 +67,7 @@ const Navbar = ({
   }
 
   return (
-    <nav className="flex items-center justify-between w-full max-w-8xl mx-auto py-4 gap-4 z-50 relative px-8 sm:px-6 lg:px-8">
+    <nav className="flex items-center justify-between w-full mx-auto py-4 gap-4 z-50 relative px-4 sm:px-6 lg:px-8 max-w-8xl">
       {/* Left Section: Logo */}
       <div className="flex items-center bg-white h-14 px-5 py-3 rounded-full shadow-sm">
         <Image
@@ -81,8 +81,8 @@ const Navbar = ({
       </div>
 
       {/* Nav Links */}
-      <div className="flex items-center justify-center bg-white h-14 w-fit px-4 py-3 rounded-full shadow-sm">
-        <div className="flex items-center justify-between gap-14 w-full">
+      <div className="hidden md:flex items-center justify-center bg-white h-14 w-fit px-4 py-3 rounded-full shadow-sm">
+        <div className="flex items-center justify-between gap-14">
           {navLinks.map((link, index) => (
             <div
               key={index}

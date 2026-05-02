@@ -30,8 +30,8 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isMobile = useMemo(() => width > 0 && width < 640, [width]);
   const isNavMobile = useMemo(
-    () => width > 0 && width < theme.breakpoints.values.lg,
-    [width, theme.breakpoints.values]
+    () => width > 0 && width < 768,
+    [width]
   );
 
   const toggleDrawer = (open: boolean) => () => setDrawerOpen(open);
@@ -66,38 +66,59 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
             action: () => router.push("/"),
           },
           {
-            text: "Zakat Calculator",
+            text: "Calculators",
             icon: <CalculateIcon />,
             disabled: false,
-            action: () => router.push("/calculators/zakat"),
+            subItems: [
+              { text: "Zakat Calculator", action: () => router.push("/calculators/zakat") },
+              { text: "Financial Health Plan", action: () => router.push("/calculators/financial-health-plan") },
+              { text: "Net Worth Calculator", action: () => router.push("/calculators/net-worth") },
+              { text: "Hajj Calculator", action: () => router.push("/calculators/hajj") },
+            ]
           },
-          {
-            text: "Financial Health Calculator",
-            icon: <CalculateIcon />,
-            disabled: true,
-          },
-          { text: "Hajj Calculator", icon: <EventIcon />, disabled: true },
-        ].map(({ text, icon, disabled, action }) => (
-          <ListItem
-            key={text}
-            disablePadding
-          >
-            <ListItemButton
-              disabled={disabled}
-              onClick={action}
-              sx={{
-                color: disabled ? "#BF0401" : "#000",
-                opacity: disabled ? 0.5 : 1,
-                "&:hover": {
-                  backgroundColor: "#FFE4E3",
-                  color: "#BF0401",
-                },
-              }}
+        ].map(({ text, icon, disabled, action, subItems }) => (
+          <div key={text}>
+            <ListItem
+              disablePadding
             >
-              <ListItemIcon sx={{ color: "#BF0401" }}>{icon}</ListItemIcon>
-              <ListItemText primary={text} />
-            </ListItemButton>
-          </ListItem>
+              <ListItemButton
+                disabled={disabled}
+                onClick={action || undefined}
+                sx={{
+                  color: disabled ? "#BF0401" : "#000",
+                  opacity: disabled ? 0.5 : 1,
+                  "&:hover": {
+                    backgroundColor: "#FFE4E3",
+                    color: "#BF0401",
+                  },
+                }}
+              >
+                <ListItemIcon sx={{ color: "#BF0401" }}>{icon}</ListItemIcon>
+                <ListItemText primary={text} />
+              </ListItemButton>
+            </ListItem>
+            {subItems && (
+              <List sx={{ pl: 4 }}>
+                {subItems.map((item) => (
+                  <ListItem key={item.text} disablePadding>
+                    <ListItemButton
+                      onClick={item.action}
+                      sx={{
+                        color: "#505050",
+                        fontSize: "14px",
+                        "&:hover": {
+                          backgroundColor: "#FFE4E3",
+                          color: "#BF0401",
+                        },
+                      }}
+                    >
+                      <ListItemText primary={item.text} />
+                    </ListItemButton>
+                  </ListItem>
+                ))}
+              </List>
+            )}
+          </div>
         ))}
       </List>
     </Box>
@@ -116,7 +137,7 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
       >
         {DrawerList}
       </Drawer>
-      <div className="flex-1 w-full max-w-8xl px-6 sm:px-6 lg:px-8 mx-auto">
+      <div className="flex-1 w-full px-4 sm:px-6 lg:px-8 mx-auto">
         {children}
       </div>
       <Footer />
