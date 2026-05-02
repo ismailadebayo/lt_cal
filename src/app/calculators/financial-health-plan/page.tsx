@@ -6,14 +6,14 @@ import CalculatorLayout from "@/components/layout/CalculatorLayout";
 
 import FinancialHealthPlanIntro from "@/components/ui/financialHealthPlan/financialHealthPlanIntro";
 import FinancialHealthPlanOptions from "@/components/ui/financialHealthPlan/financialHealthPlanOptions";
-// import FinancialHealthPlanAssets from "@/components/ui/financialHealthPlan/financialHealthPlanAssets";
+import FinancialHealthPlanAssets from "@/components/ui/financialHealthPlan/financialHealthPlanAssets";
 import FinancialHealthPlanExpenses from "@/components/ui/financialHealthPlan/financialHealthPlanExpenses";
 import FinancialHealthPlanIncome from "@/components/ui/financialHealthPlan/financialHealthPlanIncome";
 import FinancialHealthPlanResults from "@/components/ui/financialHealthPlan/financialHealthPlanResults";
 
 import MobileFinancialHealthPlanOptions from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanOptions";
 import MobileFinancialHealthPlanIntro from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanIntro";
-// import MobileFinancialHealthPlanAssets from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanAssets";
+import MobileFinancialHealthPlanAssets from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanAssets";
 import MobileFinancialHealthPlanExpenses from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanExpenses";
 import MobileFinancialHealthPlanIncome from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanIncome";
 import MobileFinancialHealthPlanResults from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanResults";
@@ -24,7 +24,7 @@ import { useTheme } from "@mui/material";
 import { useCalculatorStore } from "@/hooks/useCalculators";
 import { FinancialHealthFormValues } from "@/types/calculator";
 
-const steps = ["Introduction", "Income & Assets", "Expenditure", "Results"];
+const steps = ["Introduction", "Assets", "Income", "Expenditure", "Results"];
 
 const FinancialHealthPlan = () => {
   const router = useRouter();
@@ -145,20 +145,27 @@ const FinancialHealthPlan = () => {
                 />
               )}
               {activeStep === 2 && (
-                <MobileFinancialHealthPlanIncome
+                <MobileFinancialHealthPlanAssets
                   handleNext={handleNext}
                   handleBack={handleBack}
                   methods={methods}
                 />
               )}
               {activeStep === 3 && (
-                <MobileFinancialHealthPlanExpenses
+                <MobileFinancialHealthPlanIncome
                   handleNext={handleNext}
                   handleBack={handleBack}
                   methods={methods}
                 />
               )}
               {activeStep === 4 && (
+                <MobileFinancialHealthPlanExpenses
+                  handleNext={handleNext}
+                  handleBack={handleBack}
+                  methods={methods}
+                />
+              )}
+              {activeStep === 5 && (
                 <MobileFinancialHealthPlanResults
                   handleNext={handleNext}
                   handleBack={handleBack}
@@ -190,20 +197,27 @@ const FinancialHealthPlan = () => {
                 />
               )}
               {activeStep === 2 && (
-                <FinancialHealthPlanIncome
+                <FinancialHealthPlanAssets
                   handleNext={handleNext}
                   handleBack={handleBack}
                   methods={methods}
                 />
               )}
               {activeStep === 3 && (
-                <FinancialHealthPlanExpenses
+                <FinancialHealthPlanIncome
                   handleNext={handleNext}
                   handleBack={handleBack}
                   methods={methods}
                 />
               )}
               {activeStep === 4 && (
+                <FinancialHealthPlanExpenses
+                  handleNext={handleNext}
+                  handleBack={handleBack}
+                  methods={methods}
+                />
+              )}
+              {activeStep === 5 && (
                 <FinancialHealthPlanResults
                   handleNext={handleNext}
                   handleBack={handleBack}
