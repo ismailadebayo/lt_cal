@@ -85,73 +85,9 @@ const MobileFinancialHealthPlanIncomeAndAssets: React.FC<
           width={120}
           height={120}
           src="/assets/images/FinancialHealthReal.jpeg"
-          alt="Income & Assets"
+          alt="Income"
           className="object-contain"
         />
-      </div>
-
-      {/* Assets Section */}
-      <div className="mb-10">
-        <h2 className="text-[18px] font-bold text-[#BF0401] mb-4">
-          Your Financial Overview
-        </h2>
-
-        <div className="space-y-4">
-          <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#F0F0F0]">
-            <h3 className="text-[14px] font-semibold text-[#272727] mb-4">
-              Assets & Savings
-            </h3>
-            <div className="space-y-4">
-              <RoundedTextField
-                name="totalSavings"
-                label="Total Savings"
-                control={control}
-                isAmount
-                variant="big"
-                placeholder="₦ 0"
-                style={{ width: "100%" }}
-              />
-              <RoundedTextField
-                name="totalInvestments"
-                label="Total Investments"
-                control={control}
-                isAmount
-                variant="big"
-                placeholder="₦ 0"
-                style={{ width: "100%" }}
-              />
-            </div>
-          </div>
-
-          <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#F0F0F0]">
-            <h3 className="text-[14px] font-semibold text-[#272727] mb-4">
-              Debts & Liabilities
-            </h3>
-            <RoundedTextField
-              name="totalDebt"
-              label="Total Debt"
-              control={control}
-              isAmount
-              variant="big"
-              placeholder="₦ 0"
-              style={{ width: "100%" }}
-            />
-          </div>
-
-          <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#F0F0F0]">
-            <h3 className="text-[14px] font-semibold text-[#272727] mb-4">
-              Emergency Fund
-            </h3>
-            <RoundedTextField
-              name="emergencyFundMonths"
-              label="Months of expenses covered"
-              control={control}
-              variant="big"
-              placeholder="0"
-              style={{ width: "100%" }}
-            />
-          </div>
-        </div>
       </div>
 
       {/* Income Section */}
