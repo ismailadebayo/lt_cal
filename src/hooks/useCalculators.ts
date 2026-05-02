@@ -337,9 +337,11 @@ export const useFinancialHealthScore = (): FinancialHealthScoreResult => {
   // This is more practical than total debt, which we don't have
   const debt_service_ratio = monthly_income > 0 ? monthly_debt_payments / monthly_income : 0;
   let debt_score = 1;
-  if (debt_service_ratio <= 0.15) debt_score = 3; // Healthy: <15% of income
-  else if (debt_service_ratio <= 0.25) debt_score = 2; // Fair: 15-25% of income
-  // else debt_score = 1 (Poor: >25% of income)
+  if (monthly_income > 0) {
+    if (debt_service_ratio <= 0.15) debt_score = 3; // Healthy: <15% of income
+    else if (debt_service_ratio <= 0.25) debt_score = 2; // Fair: 15-25% of income
+    // else debt_score = 1 (Poor: >25% of income)
+  }
 
   // C. Emergency Fund Score
   let emergency_score = 1;
@@ -363,7 +365,7 @@ export const useFinancialHealthScore = (): FinancialHealthScoreResult => {
   const doing_well: string[] = [];
   if (savings_rate >= 0.2)
     doing_well.push("You maintain a strong savings habit.");
-  if (debt_service_ratio <= 0.15)
+  if (monthly_income > 0 && debt_service_ratio <= 0.15)
     doing_well.push("Your debt payments are well managed relative to income.");
   if (emergency_fund_months >= 6)
     doing_well.push("You have a solid emergency fund.");

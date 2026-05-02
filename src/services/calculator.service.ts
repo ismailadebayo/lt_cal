@@ -235,8 +235,10 @@ export class FinancialHealthService {
     else if (savingsRate >= 0.1) savingsScore = 2;
 
     let debtScore = 1;
-    if (debtToIncomeRatio <= 0.3) debtScore = 3;
-    else if (debtToIncomeRatio <= 0.5) debtScore = 2;
+    if (income.total > 0) {
+      if (debtToIncomeRatio <= 0.15) debtScore = 3;
+      else if (debtToIncomeRatio <= 0.25) debtScore = 2;
+    }
 
     let emergencyScore = 1;
     if (validated.emergencyFundMonths >= 6) emergencyScore = 3;
@@ -257,8 +259,8 @@ export class FinancialHealthService {
     const doing_well: string[] = [];
     if (savingsRate >= 0.2)
       doing_well.push("You maintain a strong savings habit.");
-    if (debtToIncomeRatio <= 0.3)
-      doing_well.push("Your debt level is well managed.");
+    if (income.total > 0 && debtToIncomeRatio <= 0.15)
+      doing_well.push("Your debt payments are well managed relative to income.");
     if (validated.emergencyFundMonths >= 6)
       doing_well.push("You have a solid emergency fund.");
     if (validated.totalInvestments > 0)
@@ -271,18 +273,20 @@ export class FinancialHealthService {
     const improve: string[] = [];
     if (savingsRate < 0.2)
       improve.push("Increase your savings to at least 20% of income.");
+    if (income.total > 0 && debtToIncomeRatio > 0.25)
+      improve.push("Reduce debt payments to less than 25% of your income.");
     if (validated.emergencyFundMonths < 6)
       improve.push("Build an emergency fund covering 6 months of expenses.");
     if (validated.totalInvestments === 0)
       improve.push("Start investing to protect your money from inflation.");
 
     const stop_doing: string[] = [];
-    if (debtToIncomeRatio > 0.5)
-      stop_doing.push("Stop accumulating high-interest debt.");
+    if (debtToIncomeRatio > 0.35)
+      stop_doing.push("Stop accumulating more debt—focus on paying down existing obligations.");
     if (expenses.total >= income.total && income.total > 0)
       stop_doing.push("Stop spending more than you earn.");
-    if (savingsRate < 0.1)
-      stop_doing.push("Stop postponing savings until month-end.");
+    if (savingsRate < 0.05)
+      stop_doing.push("Stop deferring savings—even small amounts matter.");
 
     return {
       score: totalScore,
