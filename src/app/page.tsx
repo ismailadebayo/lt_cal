@@ -23,7 +23,7 @@ import DashboardIcon from "@mui/icons-material/Dashboard";
 import CalculateIcon from "@mui/icons-material/Calculate";
 import EventIcon from "@mui/icons-material/Event";
 import MetricCard from "@/components/ui/metricCard";
-import Footer from "@/components/nav/Footer";
+import PageLayout from "@/components/layout/PageLayout";
 
 const DashboardPage = () => {
   const router = useRouter();
@@ -277,8 +277,8 @@ const DashboardPage = () => {
     //   </div>
     // </div>
 
-    <div className="min-h-screen w-screen bg-[#F0F0F0]">
-      <div className="w-full px-4 sm:px-6 lg:px-[70px] pb-8">
+    <PageLayout>
+      <div className="w-full max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
         <Navbar
           isMobile={isNavMobile}
           onMenuClick={toggleDrawer(true)}
@@ -330,41 +330,12 @@ const DashboardPage = () => {
               Actions
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
-              {/* <ActionCard
-                icon="/assets/images/globalAssests.png"
-                title="Manage Global Assets"
-                description="Oversee assets like cash, personal assets, and investments."
-                disabled
-                isMobile={isMobile}
-              />
               <ActionCard
-                icon="/assets/images/family.png"
-                title="Add family members"
-                description="Add any of your family members or some other critical contacts."
-                disabled
-                isMobile={isMobile}
-              /> */}
-              <ActionCard
-                icon="/assets/images/calNetWorth.png"
-                title="Calculate"
-                afterBreak="your Net Worth"
-                description="Compute and see how your finances are performing."
-                to="/calculators/net-worth"
-                isMobile={isMobile}
-              />
-              {/* <ActionCard
-                icon="/assets/images/bequest.png"
-                title="Prepare a Bequest"
-                description="Get assistance in capturing some data."
-                disabled
-                isMobile={isMobile}
-              /> */}
-              <ActionCard
-                icon="/assets/images/hajj.png"
-                title="Hajj"
+                icon="/assets/images/zakatIcon.png"
+                title="Zakat"
                 afterBreak="Calculator"
-                description="Number of monthly contributions to make your next Hajj."
-                to="/calculators/hajj"
+                description="Compute and manage your Zakat donation."
+                to="/calculators/zakat"
                 isMobile={isMobile}
               />
               <ActionCard
@@ -376,19 +347,26 @@ const DashboardPage = () => {
                 isMobile={isMobile}
               />
               <ActionCard
-                icon="/assets/images/zakatIcon.png"
-                title="Zakat"
+                icon="/assets/images/hajj.png"
+                title="Hajj"
                 afterBreak="Calculator"
-                description="Compute and manage your Zakat donation."
-                to="/calculators/zakat"
+                description="Number of monthly contributions to make your next Hajj."
+                to="/calculators/hajj"
+                isMobile={isMobile}
+              />
+              <ActionCard
+                icon="/assets/images/calNetWorth.png"
+                title="Calculate"
+                afterBreak="your Net Worth"
+                description="Compute and see how your finances are performing."
+                to="/calculators/net-worth"
                 isMobile={isMobile}
               />
             </div>
           </div>
         </main>
       </div>
-        <Footer />
-    </div>
+    </PageLayout>
   );
 };
 

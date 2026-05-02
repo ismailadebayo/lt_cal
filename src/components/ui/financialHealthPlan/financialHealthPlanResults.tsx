@@ -34,6 +34,16 @@ const FinancialHealthPlanResults: React.FC<FinancialHealthPlanResultsProps> = ({
     return "#BF0401";
   };
 
+  const getHealthDescription = () => {
+    if (financial_health === "Good") {
+      return "Excellent financial standing! You're managing your finances well with good savings habits, controlled debt, and investment participation.";
+    } else if (financial_health === "Fair") {
+      return "Your finances are stable, but there's room for improvement. Focus on building better savings habits or reducing debt to achieve a 'Good' rating.";
+    } else {
+      return "Your financial health needs attention. Consider reviewing your spending, increasing savings, and reducing debt obligations.";
+    }
+  };
+
   const handleDownload = async () => {
     setIsDownloading(true);
     try {
@@ -100,8 +110,11 @@ const FinancialHealthPlanResults: React.FC<FinancialHealthPlanResultsProps> = ({
             >
               {financial_health}
             </h3>
-            <p className="text-[18px] text-[#505050] mt-2">
-              Score: <span className="font-bold text-[#272727]">{score}</span> / 12
+            <p className="text-[18px] text-[#505050] mt-4 mb-4">
+              Score: <span className="font-bold text-[#272727] text-[28px]">{score}</span> / 12
+            </p>
+            <p className="text-[14px] text-[#505050] text-justify leading-relaxed">
+              {getHealthDescription()}
             </p>
           </div>
 
@@ -109,18 +122,26 @@ const FinancialHealthPlanResults: React.FC<FinancialHealthPlanResultsProps> = ({
             <p className="text-[14px] text-[#505050] mb-4 uppercase tracking-wider font-bold">
               Progress to Good Health
             </p>
-            <div className="w-full h-4 bg-gray-200 rounded-full">
+            <div className="w-full h-6 bg-gray-200 rounded-full overflow-hidden">
               <div
-                className="h-full rounded-full transition-all duration-1000"
+                className="h-full rounded-full transition-all duration-1000 flex items-center justify-center"
                 style={{
                   width: `${(score / 12) * 100}%`,
                   backgroundColor: getHealthColor(),
                 }}
-              />
+              >
+                {(score / 12) * 100 > 20 && (
+                  <span className="text-white text-xs font-bold px-2">
+                    {Math.round((score / 12) * 100)}%
+                  </span>
+                )}
+              </div>
             </div>
-            <p className="text-right text-sm mt-2 text-[#505050]">
-              {Math.round((score / 12) * 100)}%
-            </p>
+            {(score / 12) * 100 <= 20 && (
+              <p className="text-right text-sm mt-2 text-[#505050]">
+                {Math.round((score / 12) * 100)}%
+              </p>
+            )}
           </div>
         </div>
 

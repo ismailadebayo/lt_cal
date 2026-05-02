@@ -32,7 +32,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 // import { useSession } from "@/hooks/useSession";
 // import { RButton } from "@/components/nav/Button";
 import useWindowSize from "@/hooks/useWindowSize";
-import Footer from "../nav/Footer";
+import PageLayout from "./PageLayout";
 
 const QontoConnector = styled(StepConnector)(({}) => ({
   [`&.${stepConnectorClasses.alternativeLabel}`]: {
@@ -244,7 +244,7 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
   );
 
   return (
-    <div className="overflow-x-hidden min-h-screen bg-[#F0F0F0]">
+    <PageLayout>
       {isMobile ? (
         <>
         <div className="flex flex-col min-h-screen w-full">
@@ -330,22 +330,22 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
           )}
           <Box sx={{ mt: 2, px: 2 }}>{children}</Box>
         </div>
-        <Footer />
         </>
       ) : (
         <>
-        <div className="flex flex-col items-center px-[55px] w-screen">
-          <Navbar
-            isMobile={false}
-            onMenuClick={toggleDrawer(true)}
-            />
-          <Drawer
-            open={drawerOpen}
-            onClose={toggleDrawer(false)}
-            >
-            {DrawerList}
-          </Drawer>
-          <div className="w-full relative pt-12">
+        <div className="flex flex-col items-center w-full">
+          <div className="w-full max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Navbar
+              isMobile={false}
+              onMenuClick={toggleDrawer(true)}
+              />
+            <Drawer
+              open={drawerOpen}
+              onClose={toggleDrawer(false)}
+              >
+              {DrawerList}
+            </Drawer>
+            <div className="w-full relative pt-12">
             <div className="absolute left-0 top-12 flex items-center gap-4">
               <div
                 onClick={handleBack}
@@ -386,10 +386,10 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
             </Box>
           </div>
         </div>
-        <Footer />
+        </div>
       </>
       )}
-    </div>
+    </PageLayout>
   );
 };
 

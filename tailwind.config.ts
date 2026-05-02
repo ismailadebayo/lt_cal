@@ -23,6 +23,10 @@ export default {
         prompt: ["Prompt", "sans-serif"],
         gotham: ["Gotham", "sans-serif"]
       },
+      maxWidth: {
+        '8xl': '88rem',
+        '9xl': '96rem',
+      },
     },
   },
   plugins: [],
