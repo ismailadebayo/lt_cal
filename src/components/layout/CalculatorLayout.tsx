@@ -258,7 +258,7 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
       ) : (
         <>
         <div className="flex flex-col items-center w-full">
-          <div className="w-full max-w-8xl mx-auto">
+          <div className="w-full">
             
             <div className="w-full relative pt-12">
               <div className="absolute left-0 top-12 flex items-center gap-4">

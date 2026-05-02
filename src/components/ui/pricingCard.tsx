@@ -33,8 +33,7 @@ const PricingCard: React.FC<PricingCardProps> = ({ title, price, features, isHig
                     color: '#FFF',
                     textAlign: 'left',
                     padding: '20px 20px',
-                    borderTopLeftRadius: '8px',
-                    borderTopRightRadius: '8px',
+                    borderRadius: '8px',
                     height: '77.31px',
                     marginBottom: '5px',
                 }}
@@ -55,7 +54,7 @@ const PricingCard: React.FC<PricingCardProps> = ({ title, price, features, isHig
                 </Typography>
             </Box>
 
-            <CardContent sx={{
+            {/* <CardContent sx={{
                 backgroundColor: '#FFF',
                 height: '321.7px',
                 paddingY: '10px',
@@ -73,7 +72,7 @@ const PricingCard: React.FC<PricingCardProps> = ({ title, price, features, isHig
                         </Typography>
                     ))}
                 </Box>
-            </CardContent>
+            </CardContent> */}
 
             {isHighlighted && (
                 <div

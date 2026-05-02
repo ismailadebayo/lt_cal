@@ -137,7 +137,7 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
       >
         {DrawerList}
       </Drawer>
-      <div className="flex-1 w-full px-4 sm:px-6 lg:px-8 mx-auto">
+      <div className="flex-1 w-full max-w-8xl px-4 sm:px-6 lg:px-8 mx-auto">
         {children}
       </div>
       <Footer />
