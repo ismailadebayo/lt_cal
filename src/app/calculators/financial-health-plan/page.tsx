@@ -6,16 +6,14 @@ import CalculatorLayout from "@/components/layout/CalculatorLayout";
 
 import FinancialHealthPlanIntro from "@/components/ui/financialHealthPlan/financialHealthPlanIntro";
 import FinancialHealthPlanOptions from "@/components/ui/financialHealthPlan/financialHealthPlanOptions";
-// import FinancialHealthPlanAssets from "@/components/ui/financialHealthPlan/financialHealthPlanAssets";
+import FinancialHealthPlanIncomeAndAssets from "@/components/ui/financialHealthPlan/financialHealthPlanIncomeAndAssets";
 import FinancialHealthPlanExpenses from "@/components/ui/financialHealthPlan/financialHealthPlanExpenses";
-import FinancialHealthPlanIncome from "@/components/ui/financialHealthPlan/financialHealthPlanIncome";
 import FinancialHealthPlanResults from "@/components/ui/financialHealthPlan/financialHealthPlanResults";
 
 import MobileFinancialHealthPlanOptions from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanOptions";
 import MobileFinancialHealthPlanIntro from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanIntro";
-// import MobileFinancialHealthPlanAssets from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanAssets";
+import MobileFinancialHealthPlanIncomeAndAssets from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanIncomeAndAssets";
 import MobileFinancialHealthPlanExpenses from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanExpenses";
-import MobileFinancialHealthPlanIncome from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanIncome";
 import MobileFinancialHealthPlanResults from "@/components/ui/financialHealthPlan/mobile/mobileFinancialHealthPlanResults";
 
 import useWindowSize from "@/hooks/useWindowSize";
@@ -145,7 +143,7 @@ const FinancialHealthPlan = () => {
                 />
               )}
               {activeStep === 2 && (
-                <MobileFinancialHealthPlanIncome
+                <MobileFinancialHealthPlanIncomeAndAssets
                   handleNext={handleNext}
                   handleBack={handleBack}
                   methods={methods}
@@ -190,7 +188,7 @@ const FinancialHealthPlan = () => {
                 />
               )}
               {activeStep === 2 && (
-                <FinancialHealthPlanIncome
+                <FinancialHealthPlanIncomeAndAssets
                   handleNext={handleNext}
                   handleBack={handleBack}
                   methods={methods}
