@@ -1,6 +1,5 @@
 "use client";
 import { useRef, useEffect, useState } from "react";
-import Navbar from "@/components/nav/Header";
 import { styled } from "@mui/material/styles";
 import Stepper from "@mui/material/Stepper";
 import Step from "@mui/material/Step";
@@ -18,7 +17,6 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  // Divider,
   useTheme,
 } from "@mui/material";
 import { useRouter, usePathname } from "next/navigation";
@@ -26,11 +24,6 @@ import DashboardIcon from "@mui/icons-material/Dashboard";
 import CalculateIcon from "@mui/icons-material/Calculate";
 import EventIcon from "@mui/icons-material/Event";
 import MenuIcon from "@mui/icons-material/Menu";
-// import LockOpenIcon from "@mui/icons-material/LockOpen";
-// import PersonAddIcon from "@mui/icons-material/PersonAdd";
-// import ExitToAppIcon from "@mui/icons-material/ExitToApp";
-// import { useSession } from "@/hooks/useSession";
-// import { RButton } from "@/components/nav/Button";
 import useWindowSize from "@/hooks/useWindowSize";
 import PageLayout from "./PageLayout";
 
@@ -206,40 +199,6 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
           );
         })}
       </List>
-      {/* <Divider sx={{ marginTop: "auto", backgroundColor: "#FFE4E3" }} /> */}
-      {/* <List sx={{ paddingBottom: "20px" }}>
-        {(session?.isAuthenticated
-          ? [{ text: "Logout", icon: <ExitToAppIcon />, action: logout }]
-          : [
-              {
-                text: "Login",
-                icon: <LockOpenIcon />,
-                action: () => router.push("/auth/login"),
-              },
-              {
-                text: "Signup",
-                icon: <PersonAddIcon />,
-                action: () => router.push("/auth/signup"),
-              },
-            ]
-        ).map(({ text, icon, action }) => (
-          <ListItem
-            key={text}
-            disablePadding
-          >
-            <ListItemButton
-              onClick={action}
-              sx={{
-                color: "#BF0401",
-                "&:hover": { backgroundColor: "#FFE4E3" },
-              }}
-            >
-              <ListItemIcon sx={{ color: "#BF0401" }}>{icon}</ListItemIcon>
-              <ListItemText primary={text} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List> */}
     </Box>
   );
 
@@ -248,43 +207,8 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
       {isMobile ? (
         <>
         <div className="flex flex-col min-h-screen w-full">
-          <div className="pt-3 px-6 pb-4 flex flex-row items-center justify-between">
-            <div className="flex items-center gap-3">
-              <MenuIcon
-                onClick={toggleDrawer(true)}
-                sx={{ color: "#000", fontSize: 28 }}
-                className="cursor-pointer"
-              />
-              <Image
-                width={140}
-                height={36}
-                src="/assets/images/logo2x 1.png"
-                alt="Lotus Capital"
-                className="h-7 w-auto"
-                />
-              <Drawer
-                open={drawerOpen}
-                onClose={toggleDrawer(false)}
-              >
-                {DrawerList}
-              </Drawer>
-            </div>
-            {/* {session?.isAuthenticated ? (
-              <div className="w-[35px] h-[35px] flex items-center justify-center bg-[#BF0401] text-white text-sm font-semibold rounded-full">
-              {session.user?.firstName?.[0]}
-              {session.user?.lastName?.[0]}
-              </div>
-              ) : (
-                <RButton
-                onClick={() => router.push("/auth/login")}
-                danger
-                style={{ width: "70px", height: "35px", fontSize: "12px" }}
-                >
-                Login
-                </RButton>
-            )} */}
-          </div>
-          <div className="px-4 py-2 flex items-center gap-3">
+    
+          <div className="py-2 flex items-center gap-3">
             <div
               onClick={handleBack}
               className="cursor-pointer bg-white rounded-full p-1 shadow-sm"
@@ -303,7 +227,7 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
           {showStepper && (
             <div
             ref={stepperRef}
-            className="px-4 overflow-x-auto no-scrollbar py-4"
+            className="overflow-x-auto no-scrollbar py-4"
             >
               <Stepper
                 activeStep={activeStepIndex}
@@ -334,58 +258,49 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
       ) : (
         <>
         <div className="flex flex-col items-center w-full">
-          <div className="w-full max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Navbar
-              isMobile={false}
-              onMenuClick={toggleDrawer(true)}
-              />
-            <Drawer
-              open={drawerOpen}
-              onClose={toggleDrawer(false)}
-              >
-              {DrawerList}
-            </Drawer>
+          <div className="w-full max-w-8xl mx-auto">
+            
             <div className="w-full relative pt-12">
-            <div className="absolute left-0 top-12 flex items-center gap-4">
-              <div
-                onClick={handleBack}
-                className="cursor-pointer bg-white rounded-full p-1 hover:shadow-lg transition-all"
-                >
-                <Image
-                  width={34}
-                  height={34}
-                  src="/assets/images/back.png"
-                  alt="back"
-                  />
+              <div className="absolute left-0 top-12 flex items-center gap-4">
+                <div
+                  onClick={handleBack}
+                  className="cursor-pointer bg-white rounded-full p-1 hover:shadow-lg transition-all"
+                  >
+                  <Image
+                    width={34}
+                    height={34}
+                    src="/assets/images/back.png"
+                    alt="back"
+                    />
+                </div>
+                <h2 className="text-[20px] font-semibold text-[#BF0401]">
+                  {title}
+                </h2>
               </div>
-              <h2 className="text-[20px] font-semibold text-[#BF0401]">
-                {title}
-              </h2>
-            </div>
-            <Box sx={{ width: "100%", margin: "auto", pt: 12 }}>
-              {showStepper && (
-                <Stepper
-                activeStep={activeStepIndex}
-                connector={<QontoConnector />}
-                >
-                  {steps.map((label) => (
-                    <Step key={label}>
-                      <StepLabel
-                        StepIconComponent={QontoStepIcon}
-                        sx={{ "& .MuiStepLabel-label": { fontSize: "18px" } }}
-                        >
-                        {label}
-                      </StepLabel>
-                    </Step>
-                  ))}
-                </Stepper>
-              )}
-              <Box sx={{ mt: 8, display: "flex", justifyContent: "center" }}>
-                {children}
+              <Box sx={{ width: "100%", margin: "auto", pt: 12 }}>
+                {showStepper && (
+                  <Stepper
+                  activeStep={activeStepIndex}
+                  connector={<QontoConnector />}
+                  >
+                    {steps.map((label) => (
+                      <Step key={label}>
+                        <StepLabel
+                          StepIconComponent={QontoStepIcon}
+                          sx={{ "& .MuiStepLabel-label": { fontSize: "18px" } }}
+                          >
+                          {label}
+                        </StepLabel>
+                      </Step>
+                    ))}
+                  </Stepper>
+                )}
+                <Box sx={{ mt: 8, display: "flex", justifyContent: "center" }}>
+                  {children}
+                </Box>
               </Box>
-            </Box>
+            </div>
           </div>
-        </div>
         </div>
       </>
       )}
