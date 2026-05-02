@@ -48,11 +48,11 @@ const ZakatIntro: React.FC<ZakatIntroProps> = ({
     return (
         <div className="flex flex-row w-full max-w-5xl mx-auto px-8 py-12 items-center justify-between gap-12">
             <div>
-                <Image 
-                    width={350} 
-                    height={350} 
-                    src="/assets/images/zakatLotus.png" 
-                    alt="ZAKAT" 
+                <Image
+                    width={350}
+                    height={350}
+                    src="https://cdn.builder.io/api/v1/image/assets%2Feeba54f733b34510bb51f7c9e26c3e34%2Fdeb3deadb2db4ad8bd5159328740302f?format=webp&width=800&height=1200"
+                    alt="ZAKAT"
                     className="max-w-[450px] lg:w-[800px] rounded-xl object-contain border-0 rounded-xl"
                     priority
                 />

@@ -107,7 +107,7 @@ const ZakatResults: React.FC<ZakatResultsProps> = ({
                 <Image
                   width={155}
                   height={150}
-                  src="/assets/images/zakat2.png"
+                  src="https://cdn.builder.io/api/v1/image/assets%2Feeba54f733b34510bb51f7c9e26c3e34%2Fcd2d42338dd04377a2426b1c36c68f42?format=webp&width=800&height=1200"
                   alt="ZAKAT"
                   className="w-[155px] h-[150px]"
                   color="#000"

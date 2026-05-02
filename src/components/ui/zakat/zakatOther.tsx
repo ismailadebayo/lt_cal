@@ -69,7 +69,7 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
         <Image
           width={323.24}
           height={414}
-          src="/assets/images/zakatLotus.png"
+          src="https://cdn.builder.io/api/v1/image/assets%2Feeba54f733b34510bb51f7c9e26c3e34%2F4aa24e5170184e21ad8f4d18eb9315f3?format=webp&width=800&height=1200"
           alt="ZAKAT"
           className="max-w-[450px] lg:w-[800px] mb-9 rounded-xl"
         />
