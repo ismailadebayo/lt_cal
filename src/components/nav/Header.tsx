@@ -53,14 +53,16 @@ const Navbar = ({
             className="cursor-pointer text-gray-700"
             sx={{ fontSize: 28, color: "#000" }}
           />
-          <Image
-            width={140}
-            height={36}
-            src="/assets/images/logo2x 1.png"
-            alt="Lotus Capital"
-            className="h-9 w-auto"
-            priority
-          />
+          <Link href="/" className="flex items-center hover:opacity-80 transition-opacity">
+            <Image
+              width={140}
+              height={36}
+              src="https://cdn.builder.io/api/v1/image/assets%2Feeba54f733b34510bb51f7c9e26c3e34%2F1671de49cf5843d7a51fa712e75458fd?format=webp&width=800&height=1200"
+              alt="Lotus Capital"
+              className="h-9 w-auto"
+              priority
+            />
+          </Link>
         </div>
       </nav>
     );
@@ -69,16 +71,16 @@ const Navbar = ({
   return (
     <nav className="flex items-center justify-between w-full mx-auto py-4 gap-4 z-50 relative px-4 sm:px-6 lg:px-8 max-w-8xl">
       {/* Left Section: Logo */}
-      <div className="flex items-center bg-white h-14 px-5 py-3 rounded-full shadow-sm">
+      <Link href="/" className="flex items-center bg-white h-14 px-5 py-3 rounded-full shadow-sm hover:shadow-md transition-shadow">
         <Image
           width={160}
           height={40}
-          src="/assets/images/logo2x 1.png"
+          src="https://cdn.builder.io/api/v1/image/assets%2Feeba54f733b34510bb51f7c9e26c3e34%2F1671de49cf5843d7a51fa712e75458fd?format=webp&width=800&height=1200"
           alt="Lotus Capital"
           className="h-10 w-auto object-contain"
           priority
         />
-      </div>
+      </Link>
 
       {/* Nav Links */}
       <div className="hidden md:flex items-center justify-center bg-white h-14 w-fit px-4 py-3 rounded-full shadow-sm">
