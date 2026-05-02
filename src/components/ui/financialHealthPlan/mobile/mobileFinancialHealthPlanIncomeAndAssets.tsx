@@ -85,9 +85,41 @@ const MobileFinancialHealthPlanIncomeAndAssets: React.FC<
           width={120}
           height={120}
           src="/assets/images/FinancialHealthReal.jpeg"
-          alt="Income"
+          alt="Income & Assets"
           className="object-contain"
         />
+      </div>
+
+      {/* Assets Section - Compact */}
+      <div className="space-y-4 mb-10">
+        <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#F0F0F0]">
+          <h3 className="text-[14px] font-semibold text-[#272727] mb-4">
+            Total Investments
+          </h3>
+          <RoundedTextField
+            name="totalInvestments"
+            label="Stocks, mutual funds, real estate"
+            control={control}
+            isAmount
+            variant="big"
+            placeholder="₦ 0"
+            style={{ width: "100%" }}
+          />
+        </div>
+
+        <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#F0F0F0]">
+          <h3 className="text-[14px] font-semibold text-[#272727] mb-4">
+            Emergency Fund
+          </h3>
+          <RoundedTextField
+            name="emergencyFundMonths"
+            label="In months of expenses"
+            control={control}
+            variant="big"
+            placeholder="0"
+            style={{ width: "100%" }}
+          />
+        </div>
       </div>
 
       {/* Income Section */}
