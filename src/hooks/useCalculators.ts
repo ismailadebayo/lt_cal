@@ -327,69 +327,107 @@ export const useFinancialHealthScore = (): FinancialHealthScoreResult => {
   const debt_service_ratio =
     monthly_income > 0 ? monthly_debt_payments / monthly_income : 0;
 
+  // ===============================
   // A. Savings Score
-  let savings_score = 1;
+  // ===============================
+  let savings_score = 0;
   if (savings_rate >= 0.2) savings_score = 3;
   else if (savings_rate >= 0.1) savings_score = 2;
+  else if (savings_rate > 0) savings_score = 1;
 
+  // ===============================
   // B. Expense Control Score
-  let expense_score = 1;
+  // ===============================
+  let expense_score = 0;
   if (expense_ratio <= 0.7) expense_score = 3;
   else if (expense_ratio <= 0.9) expense_score = 2;
+  else if (expense_ratio <= 1) expense_score = 1;
 
+  // ===============================
   // C. Debt Management Score
-  let debt_score = 1;
+  // ===============================
+  let debt_score = 0;
   if (monthly_income > 0) {
     if (debt_service_ratio <= 0.15) debt_score = 3;
     else if (debt_service_ratio <= 0.25) debt_score = 2;
+    else if (debt_service_ratio <= 0.35) debt_score = 1;
   }
 
+  // ===============================
   // D. Cash Flow Score
-  let cashflow_score = 1;
+  // ===============================
+  let cashflow_score = 0;
   if (potential_savings > 0) cashflow_score = 3;
-  else if (potential_savings === 0) cashflow_score = 2;
+  else if (potential_savings === 0) cashflow_score = 1;
 
+  // ===============================
+  // Total Score
+  // ===============================
   const user_score =
     savings_score + expense_score + debt_score + cashflow_score;
 
+  // ===============================
+  // Financial Health Classification
+  // ===============================
   let financial_health: "Good" | "Fair" | "Poor" = "Poor";
-  if (user_score >= 10) financial_health = "Good";
-  else if (user_score >= 7) financial_health = "Fair";
 
+  if (user_score >= 10) financial_health = "Good";
+  else if (user_score >= 6) financial_health = "Fair";
+  else financial_health = "Poor";
+
+  // ===============================
+  // Recommendations
+  // ===============================
   const doing_well: string[] = [];
 
-  if (savings_rate >= 0.2) {
-    doing_well.push("You maintain a strong savings habit.");
+  if (savings_score >= 2) {
+    doing_well.push("You maintain a healthy savings habit.");
   }
 
-  if (expense_ratio <= 0.7 && monthly_income > 0) {
-    doing_well.push("Your expenses are well controlled relative to your income.");
+  if (expense_score >= 2) {
+    doing_well.push(
+      "Your spending is relatively controlled compared to your income."
+    );
   }
 
-  if (monthly_income > 0 && debt_service_ratio <= 0.15) {
-    doing_well.push("Your debt payments are well managed relative to income.");
+  if (debt_score >= 2) {
+    doing_well.push(
+      "Your debt obligations are well managed relative to your income."
+    );
   }
 
-  if (potential_savings > 0) {
-    doing_well.push("You are spending less than you earn.");
+  if (cashflow_score >= 2) {
+    doing_well.push("You are generating positive monthly cash flow.");
+  }
+
+  if (doing_well.length === 0 && monthly_income > 0) {
+    doing_well.push(
+      "You have an income source, but your current financial structure needs improvement."
+    );
   }
 
   const improve: string[] = [];
 
-  if (savings_rate < 0.2) {
-    improve.push("Increase your savings to at least 20% of income.");
+  if (savings_score < 2) {
+    improve.push("Increase your savings rate to at least 10–20% of income.");
   }
 
-  if (expense_ratio > 0.9) {
-    improve.push("Reduce your monthly expenses to stay within your income.");
+  if (expense_score < 2) {
+    improve.push(
+      "Reduce monthly expenses to align better with your available income."
+    );
   }
 
-  if (debt_service_ratio > 0.25) {
-    improve.push("Reduce debt payments to less than 25% of your income.");
+  if (debt_score < 2) {
+    improve.push(
+      "Lower your debt servicing burden to improve financial flexibility."
+    );
   }
 
-  if (potential_savings <= 0) {
-    improve.push("Create a positive monthly cash flow by reducing expenses or increasing income.");
+  if (cashflow_score < 2) {
+    improve.push(
+      "Focus on generating positive monthly cash flow by increasing income or reducing expenses."
+    );
   }
 
   const stop_doing: string[] = [];
@@ -398,18 +436,19 @@ export const useFinancialHealthScore = (): FinancialHealthScoreResult => {
     stop_doing.push("Stop spending more than you earn.");
   }
 
-  if (savings_rate < 0.05) {
-    stop_doing.push("Stop deferring savings—even small amounts matter.");
+  if (savings_rate <= 0) {
+    stop_doing.push("Stop neglecting savings completely.");
   }
 
   if (debt_service_ratio > 0.35) {
-    stop_doing.push("Stop accumulating more debt—focus on paying down existing obligations.");
+    stop_doing.push(
+      "Stop accumulating additional debt until current obligations are under control."
+    );
   }
 
-  if (doing_well.length === 0 && monthly_income > 0) {
-    doing_well.push("You have income available, but your spending pattern needs improvement.");
-  }
-
+  // ===============================
+  // Return Result
+  // ===============================
   return {
     financial_health,
     score: user_score,
