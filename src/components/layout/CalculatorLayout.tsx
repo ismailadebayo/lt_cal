@@ -208,7 +208,7 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
         <>
         <div className="flex flex-col min-h-screen w-full">
     
-          <div className="py-2 flex items-center gap-3">
+          <div className="py-6 flex items-center gap-3">
             <div
               onClick={handleBack}
               className="cursor-pointer bg-white rounded-full p-1 shadow-sm"
@@ -220,7 +220,7 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
                 height={24}
                 />
             </div>
-            <h2 className="text-[16px] font-semibold text-[#000000]">
+            <h2 className="text-[16px] font-semibold text-[#BF0401]">
               {title}
             </h2>
           </div>

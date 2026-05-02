@@ -169,7 +169,7 @@ const MobileFinancialHealthPlanExpenses: React.FC<
           <Image
             width={400}
             height={150}
-            src="/assets/images/FinancialHealthReal.jpeg"
+            src="https://cdn.builder.io/api/v1/image/assets%2Feeba54f733b34510bb51f7c9e26c3e34%2F36753700af394dbd81d2dad3f1310956?format=webp&width=800&height=1200"
             alt="Income Calculation"
             className="w-full object-contain"
           />

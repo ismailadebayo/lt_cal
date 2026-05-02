@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import CalculatorLayout from "@/components/layout/CalculatorLayout";
-
+ 
 import ZakatIntro from "@/components/ui/zakat/zakatIntro";
 import ZakatCash from "@/components/ui/zakat/zakatCash";
 import ZakatInvestment from "@/components/ui/zakat/zakatInvestment";

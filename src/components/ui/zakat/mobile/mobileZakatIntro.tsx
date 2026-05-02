@@ -60,7 +60,7 @@ const MobileZakatIntro: React.FC<MobileZakatIntroProps> = ({
                 <Image
                     width={200}
                     height={200}
-                    src="/assets/images/zakatLotus.png"
+                    src="https://cdn.builder.io/api/v1/image/assets%2Feeba54f733b34510bb51f7c9e26c3e34%2Fdeb3deadb2db4ad8bd5159328740302f?format=webp&width=800&height=1200"
                     alt="ZAKAT"
                     className="w-full h-full object-contain border-0 rounded-xl"
                     priority
