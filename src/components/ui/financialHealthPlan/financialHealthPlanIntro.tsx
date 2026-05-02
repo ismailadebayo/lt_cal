@@ -33,7 +33,7 @@ const FinancialHealthPlanIntro: React.FC<FinancialHealthPlanIntroProps> = ({
 
       <div className="w-[482px] ml-[45px]">
         <h2 className="w-[409px] font-[500] text-[24px] leading-[25px]">
-          Calculate your monthly investment
+          Evaluate Your Financial Health
         </h2>
         <Box
           sx={{
@@ -53,25 +53,12 @@ const FinancialHealthPlanIntro: React.FC<FinancialHealthPlanIntroProps> = ({
               lineHeight: "25px",
             }}
           >
-            A Financial Health Plan is a comprehensive evaluation of an
-            individual&apos;s current and future financial state by using
-            currently known variables to predict future cash flows, asset values
-            and withdrawal plans.
-          </Typography>
-          <Typography
-            className="text-[#505050]"
-            sx={{
-              margin: "30px 0px",
-              fontSize: "16px",
-              fontWeight: "300",
-              lineHeight: "25px",
-            }}
-          >
-            This calculator helps you assess your current financial standing by
-            comparing your actual monthly income and expenses against your
-            budget. Understanding your spending patterns is the first step
-            towards achieving your financial goals and building long-term
-            wealth.
+            Our Financial Health Plan (FHP) Calculator helps you evaluate your
+            current financial position by comparing your actual monthly income
+            and expenses against your planned budget. It provides clear insights
+            into your spending habits, cash flow, and overall financial
+            wellbeing, enabling you to make informed decisions and build a
+            stronger financial future.
           </Typography>
           <Typography
             className="text-[#505050]"
