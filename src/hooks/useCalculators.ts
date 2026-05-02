@@ -493,10 +493,6 @@ export const useHajjSavingsCalculation = () => {
       // Cap at 50 years to prevent infinite loop
       totalSavings += monthlySavings;
       monthsElapsed += 1;
-
-      if (monthsElapsed > 0 && monthsElapsed % 12 === 0) {
-        currentHajjCost = currentHajjCost * 1.1; // 10% inflation
-      }
     }
   }
 
