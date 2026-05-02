@@ -334,18 +334,19 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
         </>
       ) : (
         <>
-        <div className="flex flex-col items-center px-[55px] w-screen">
-          <Navbar
-            isMobile={false}
-            onMenuClick={toggleDrawer(true)}
-            />
-          <Drawer
-            open={drawerOpen}
-            onClose={toggleDrawer(false)}
-            >
-            {DrawerList}
-          </Drawer>
-          <div className="w-full relative pt-12">
+        <div className="flex flex-col items-center w-full">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Navbar
+              isMobile={false}
+              onMenuClick={toggleDrawer(true)}
+              />
+            <Drawer
+              open={drawerOpen}
+              onClose={toggleDrawer(false)}
+              >
+              {DrawerList}
+            </Drawer>
+            <div className="w-full relative pt-12">
             <div className="absolute left-0 top-12 flex items-center gap-4">
               <div
                 onClick={handleBack}
@@ -385,6 +386,7 @@ const CalculatorLayout: React.FC<CalculatorLayoutProps> = ({
               </Box>
             </Box>
           </div>
+        </div>
         </div>
         <Footer />
       </>

@@ -67,7 +67,7 @@ const Navbar = ({
   }
 
   return (
-    <nav className="flex items-center justify-between w-full py-4 gap-4 z-50 relative">
+    <nav className="flex items-center justify-between w-full max-w-7xl mx-auto py-4 gap-4 z-50 relative px-4 sm:px-6 lg:px-8">
       {/* Left Section: Logo */}
       <div className="flex items-center bg-white h-14 px-5 py-3 rounded-full shadow-sm">
         <Image
