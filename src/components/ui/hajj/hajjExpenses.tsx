@@ -85,7 +85,7 @@ const HajjExpenses: React.FC<HajjExpensesProps> = ({
         methods.setValue("package", title);
         // Store the raw numeric value directly
         methods.setValue("cost", rawPrice.toString());
-    };
+    }; 
 
     return (
         <div className="flex flex-row py-[20px] items-center justify-center">

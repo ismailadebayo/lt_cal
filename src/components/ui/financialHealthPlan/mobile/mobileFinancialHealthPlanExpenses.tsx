@@ -169,13 +169,13 @@ const MobileFinancialHealthPlanExpenses: React.FC<
           <Image
             width={400}
             height={150}
-            src="https://cdn.builder.io/api/v1/image/assets%2Feeba54f733b34510bb51f7c9e26c3e34%2F36753700af394dbd81d2dad3f1310956?format=webp&width=800&height=1200"
+            src="https://res.cloudinary.com/dakj5jauf/image/upload/v1777882969/Gemini_Generated_Image_nm1zw6nm1zw6nm1z_rua9r3.png"
             alt="Income Calculation"
             className="w-full object-contain"
           />
         </div>
         <h2 className="text-[18px] font-bold text-[#BF0401] mb-2 text-center flex items-center justify-center gap-1">
-          Enter your monthly expenditure
+          Input your monthly expenses
           <span className="w-4 h-4 rounded-full border border-gray-400 flex items-center justify-center text-[8px] text-gray-500">
             i
           </span>

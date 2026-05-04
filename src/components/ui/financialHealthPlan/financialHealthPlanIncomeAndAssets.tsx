@@ -99,7 +99,7 @@ const FinancialHealthPlanIncomeAndAssets: React.FC<
         {/* Income Section */}
         <div>
           <h2 className="text-[28px] font-bold text-[#BF0401] mb-8">
-            Enter your monthly income after tax
+            Input your monthly income after tax
           </h2>
 
           <div className="space-y-2">
