@@ -63,7 +63,7 @@ const NetWorthAssets: React.FC<NetWorthAssetsProps> = ({
   return (
     <NetWorthStepBase
       title="Assets"
-      illustration="/assets/images/networthReal.jpeg"
+      illustration="https://res.cloudinary.com/dakj5jauf/image/upload/v1778396454/3b12aab1-8a35-4a89-85de-0a4ae50bc6f6_y7es9l.jpg"
       handleNext={handleNext}
       handleBack={handleBack}
     >

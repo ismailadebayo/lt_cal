@@ -10,28 +10,42 @@ interface MetricCardProps {
   total?: string;
 }
 
+const getDynamicFontSize = (value: string, isMobile: boolean) => {
+  const length = value.length;
+
+  if (length >= 22) return isMobile ? "8px" : "10px";
+  if (length >= 18) return isMobile ? "9px" : "12px";
+  if (length >= 14) return isMobile ? "10px" : "13px";
+  if (length >= 10) return isMobile ? "11px" : "16px";
+
+  return isMobile ? "13px" : "15px";
+};
+
 const MetricCard: React.FC<MetricCardProps> = ({
   title,
   series,
   isMobile = false,
   total,
 }) => {
-  // Adjust chart size based on screen
   const chartSize = isMobile ? 180 : 200;
   const fontSize = isMobile ? "14px" : "16px";
   const cardHeight = isMobile ? "230px" : "280px";
 
-  // Check if there is actual data to display
   const hasData = series.some((s) => s.data && s.data.length > 0);
+
+  const safeSeries = series.map((s) => ({
+    ...s,
+    innerRadius: isMobile ? 58 : 68,
+    outerRadius: isMobile ? 82 : 92,
+  }));
 
   return (
     <div
-      className={`bg-white rounded-2xl shadow-md flex flex-col h-[280px] ${
+      className={`bg-white rounded-2xl shadow-md flex flex-col ${
         isMobile ? "p-3 pb-2" : "p-4 lg:p-5"
       }`}
       style={{ height: cardHeight }}
     >
-      {/* Header */}
       <div className="flex justify-between items-center mb-1">
         <h3
           className={`font-semibold text-gray-800 ${
@@ -41,9 +55,8 @@ const MetricCard: React.FC<MetricCardProps> = ({
           {title}
         </h3>
 
-        {/* Details Button - Text on desktop, Icon on mobile */}
         {isMobile ? (
-          <button className="text-[#BF0401] hover:text-[#9a0301] transition-colors p-1">
+          <button className="text-white hover:text-white transition-colors p-1">
             <svg
               className="w-4 h-4"
               fill="none"
@@ -59,7 +72,8 @@ const MetricCard: React.FC<MetricCardProps> = ({
             </svg>
           </button>
         ) : (
-          <button className="flex items-center gap-1 text-xs text-[#BF0401] hover:text-[#9a0301] transition-colors">
+          // <button className="flex items-center gap-1 text-xs text-[#BF0401] hover:text-[#9a0301] transition-colors">
+          <button className="flex items-center gap-1 text-xs text-white">
             <span>Details</span>
             <svg
               className="w-3 h-3"
@@ -78,7 +92,6 @@ const MetricCard: React.FC<MetricCardProps> = ({
         )}
       </div>
 
-      {/* Chart Container */}
       <Box
         sx={{
           width: "100%",
@@ -91,7 +104,7 @@ const MetricCard: React.FC<MetricCardProps> = ({
         }}
       >
         <PieChart
-          series={series}
+          series={safeSeries}
           width={chartSize}
           height={chartSize}
           slotProps={{
@@ -101,19 +114,26 @@ const MetricCard: React.FC<MetricCardProps> = ({
           sx={{
             [`& .${pieArcLabelClasses.root}`]: {
               fontWeight: "700",
-              fontSize: fontSize,
+              fontSize,
             },
           }}
         />
+
         {total && hasData && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span
-              className={`font-bold text-[#272727] ${
-                isMobile ? "text-[14px]" : "text-[16px]"
-              }`}
-            >
-              {total}
-            </span>
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="w-[56%] max-w-[120px] text-center px-1">
+              <span
+                className="font-bold text-[#272727] block"
+                style={{
+                  fontSize: getDynamicFontSize('total', isMobile),
+                  lineHeight: "1.1",
+                  wordBreak: "break-word",
+                  overflowWrap: "break-word",
+                }}
+              >
+                {total}
+              </span>
+            </div>
           </div>
         )}
       </Box>

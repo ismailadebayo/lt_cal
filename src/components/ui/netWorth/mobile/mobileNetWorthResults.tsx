@@ -74,7 +74,7 @@ const MobileNetWorthResults: React.FC<MobileNetWorthResultsProps> = ({
     <div className="flex flex-col items-center w-full pb-10 px-4">
       <div id="mobile-net-worth-results" className="w-full bg-white rounded-3xl p-6 shadow-sm border border-[#F0F0F0] mb-6">
         <h2 className="text-[20px] font-bold text-center text-[#272727] mb-8">
-            Net Worth Summary
+            Networth Summary
         </h2>
         
         <div className="flex flex-col gap-4 mb-8">

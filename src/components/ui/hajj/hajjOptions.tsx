@@ -27,11 +27,11 @@ const HajjOptions: React.FC<HajjOptionsProps> = ({
                 <Image width={237} height={230} src="/assets/images/hajjReal.jpeg" alt="hajj" className="w-[237px] rounded-xl" />
             </div> */}
             <div className="max-h-[500px]">
-                <Image width={400} height={414} src="/assets/images/hajjReal.jpeg" alt="hajj" className="max-w-[450px] lg:w-[500px] rounded-xl" />
+                <Image width={400} height={414} src="https://res.cloudinary.com/dakj5jauf/image/upload/v1778392985/hajj-1_vovljc.jpg" alt="hajj" className="max-w-[450px] lg:w-[500px] rounded-xl" />
             </div>
             <div className="w-[383px] mt-[40px] text-center flex-col items-center justify-center">
                 <div className="pb-6 flex flex-col items-center">
-                    <h2 className="text-[24px] text-center font-[700] pb-4 text-[#BF0401] w-[240px] leading-[23px]">Let&apos;s help you compute  your Hajj!</h2>
+                    <h2 className="text-[24px] text-center font-[700] pb-4 text-[#BF0401] w-[240px] leading-[23px]">Plan Your Path to Hajj!</h2>
                     <p className="text-[16px] w-[268px] font-[400] text-[#505050] pb-4 leading-[18px]">Calculate your Monthly Investment or the number of Monthly Contributions to make your your next Hajj</p>
                 </div>
                 <Box>

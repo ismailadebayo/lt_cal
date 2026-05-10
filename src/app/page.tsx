@@ -124,7 +124,7 @@ const DashboardPage = () => {
                   amount={formatPrice(netWorth)}
                   isMobile={isMobile}
                 />
-              </div>
+              </div> 
               <div className="lg:col-span-5 grid grid-cols-2 gap-4">
                 <MetricCard
                   title="Assets"
@@ -141,7 +141,7 @@ const DashboardPage = () => {
               </div>
             </div>
           </div>
-
+ 
           <div className="w-full">
             <h2 className="text-lg md:text-xl font-semibold text-gray-800 mb-4">
               Actions
@@ -174,7 +174,7 @@ const DashboardPage = () => {
               <ActionCard
                 icon="/assets/images/calNetWorth.png"
                 title="Calculate"
-                afterBreak="your Net Worth"
+                afterBreak="your Networth"
                 description="Compute and see how your finances are performing."
                 to="/calculators/net-worth"
                 isMobile={isMobile}

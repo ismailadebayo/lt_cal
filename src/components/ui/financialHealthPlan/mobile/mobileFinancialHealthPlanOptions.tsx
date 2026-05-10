@@ -32,11 +32,10 @@ const MobileFinancialHealthPlanOptions: React.FC<
       <div className="w-full max-w-sm">
         <div className="pb-8 space-y-4">
           <h2 className="text-2xl font-bold text-[#BF0401] leading-tight mx-auto px-4">
-            Compute your Financial Health Plan
+            Assess your Financial Health
           </h2>
           <p className="text-sm font-normal text-[#505050] leading-relaxed px-2">
-            Use this calculator to assess your spending pattern by updating data
-            of your income and expenses
+            Understand your spending behavior through a review of your income and expenses.
           </p>
         </div>
         <Box className="space-y-4 w-full px-2">

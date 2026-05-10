@@ -74,7 +74,7 @@ const NetWorthCash: React.FC<NetWorthCashProps> = ({
   return (
     <NetWorthStepBase
       title="Cash"
-      illustration="/assets/images/networthReal.jpeg"
+      illustration="https://res.cloudinary.com/dakj5jauf/image/upload/v1778396453/5a3fd0ee-a6d9-42d6-b474-5f0b93cf7808_amjvxu.jpg"
       handleNext={handleNext}
       handleBack={handleBack}
     >

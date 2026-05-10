@@ -17,19 +17,17 @@ const MobileNetWorthOptions: React.FC<MobileNetWorthOptionsProps> = ({
       <Image
         width={300}
         height={180}
-        src="/assets/images/networthReal.jpeg"
+        src="https://res.cloudinary.com/dakj5jauf/image/upload/v1778396454/f000d395-b0c1-4199-a26a-c86869d075cf_badkxu.jpg"
         alt="Net Worth"
         className="max-w-[450px] lg:w-[800px] mb-9 rounded-xl"
       />
 
       <h1 className="text-[28px] font-bold text-[#BF0401] mb-4 leading-tight">
-        Compute your Net worth!
+        Assess your Net worth!
       </h1>
 
       <p className="text-[16px] text-[#505050] mb-8 leading-relaxed">
-        Your net worth is the value of your total assets after deducting all
-        your liabilities. Click the start button when ready Understand your
-        financial standing by tracking your assets and liabilities in one place.
+        Your net worth is the value of your total assets after deducting all your liabilities. Click the start button when ready
       </p>
 
       <div className="w-full">

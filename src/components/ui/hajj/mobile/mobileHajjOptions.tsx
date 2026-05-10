@@ -21,7 +21,7 @@ const MobileHajjOptions: React.FC<MobileHajjOptionsProps> = ({
         <Image
           width={300}
           height={194}
-          src="/assets/images/hajjReal.jpeg"
+          src="https://res.cloudinary.com/dakj5jauf/image/upload/v1778392985/hajj-1_vovljc.jpg"
           alt="HAJJ"
           className="w-80 h-auto object-contain rounded-xl"
           priority
@@ -30,11 +30,10 @@ const MobileHajjOptions: React.FC<MobileHajjOptionsProps> = ({
       <div className="w-full max-w-sm">
         <div className="pb-8 space-y-4">
           <h2 className="text-2xl font-bold text-[#BF0401] leading-tight mx-auto px-4">
-            Compute your Hajj!
+            Plan Your Path to Hajj!
           </h2>
           <p className="text-sm font-normal text-[#505050] leading-relaxed px-2">
-            Calculate your Monthly Investment or the number of Monthly
-            Contributions to make your next Hajj
+            Calculate your Monthly Investment or the number of Monthly Contributions to make your your next Hajj
           </p>
         </div>
         <Box className="space-y-4 w-full px-2">

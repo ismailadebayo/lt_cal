@@ -80,7 +80,7 @@ const NetWorthCalculator = () => {
 
   return (
     <CalculatorLayout
-      title="Net Worth Calculator"
+      title="Networth Calculator"
       steps={steps}
       activeStepIndex={activeStep - 1}
       handleBack={handleBack}

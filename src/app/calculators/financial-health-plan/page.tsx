@@ -23,7 +23,7 @@ import { useCalculatorStore } from "@/hooks/useCalculators";
 import { FinancialHealthFormValues } from "@/types/calculator";
 
 const steps = ["Introduction", "Income & Assets", "Expenditure", "Results"];
-
+ 
 const FinancialHealthPlan = () => {
   const router = useRouter();
   const methods = useForm<FinancialHealthFormValues>({

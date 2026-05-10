@@ -37,11 +37,10 @@ const FinancialHealthPlanOptions: React.FC<FinancialHealthPlanOptionsProps> = ({
       <div className="w-[383px] mt-[40px] text-center flex-col items-center justify-center">
         <div className="pb-6 flex flex-col items-center">
           <h2 className="text-[24px] text-center font-[700] pb-4 text-[#BF0401] w-[240px] leading-[23px]">
-            Compute your Financial Health Plan
+            Assess your Financial Health
           </h2>
           <p className="text-[16px] w-[268px] font-[400] text-[#505050] pb-4 leading-[18px]">
-            Use this calculator to assess your spending pattern by updating data
-            of your income and expenses
+            Understand your spending behavior through a review of your income and expenses.
           </p>
         </div>
         <Box>

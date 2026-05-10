@@ -62,7 +62,7 @@ const NetWorthResults: React.FC<NetWorthResultsProps> = ({
     <div className="flex flex-col items-center w-full max-w-[1200px] py-10 px-4">
       <div id="net-worth-results" className="w-full bg-white rounded-[40px] p-8 lg:p-12 shadow-sm border border-[#F0F0F0]">
         <h2 className="text-[32px] font-bold text-center text-[#272727] mb-12">
-          Your Net Worth Summary
+          Your Networth Summary
         </h2>
         
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">

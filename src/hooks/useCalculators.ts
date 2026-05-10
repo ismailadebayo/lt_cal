@@ -139,9 +139,9 @@ export const useTotals = () => {
   );
   const netWorth = totalAssets - totalLiabilities;
 
-  let classification = "Neutral Net Worth";
-  if (netWorth > 0) classification = "Positive Net Worth";
-  else if (netWorth < 0) classification = "Negative Net Worth";
+  let classification = "Neutral Networth";
+  if (netWorth > 0) classification = "Positive Networth";
+  else if (netWorth < 0) classification = "Negative Networth";
 
   return { totalAssets, totalLiabilities, netWorth, classification };
 };
@@ -493,6 +493,11 @@ export const useHajjSavingsCalculation = () => {
       // Cap at 50 years to prevent infinite loop
       totalSavings += monthlySavings;
       monthsElapsed += 1;
+
+      // Apply 1% yearly increase (every 12 months)
+      if (monthsElapsed % 12 === 0) {
+        currentHajjCost *= 1.01; // 👈 1% increase
+      }
     }
   }
 

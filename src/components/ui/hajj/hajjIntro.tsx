@@ -30,7 +30,7 @@ const HajjIntro: React.FC<HajjIntroProps> = ({
           />
         </div> */}
         <div className="max-h-[500px]">
-          <Image width={400} height={414} src="/assets/images/hajjRealLg.jpeg" alt="hajj" className="max-w-[450px] lg:w-[500px] rounded-xl" />
+          <Image width={400} height={414} src="https://res.cloudinary.com/dakj5jauf/image/upload/v1778392990/hajj-5_co57jd.png" alt="hajj" className="max-w-[450px] lg:w-[500px] rounded-xl" />
         </div>
       </div>
 
@@ -70,7 +70,7 @@ const HajjIntro: React.FC<HajjIntroProps> = ({
               lineHeight: "25px",
             }}
           >
-            Based on our last survey of hajj operators in Nigeria in 3021, the
+            Based on our last survey of hajj operators in Nigeria in {new Date().getFullYear()}, the
             average estimated costs for hajj for basic, intermediate and premium
             packages have been provided in this calculator to ease your
             planning.
