@@ -144,7 +144,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
               itemTitle="Cash in hand"
             >
               <RoundedTextField
-                name="amount"
+                name="cashInHand_amount"
                 label="Amount"
                 placeholder={formatPrice(5028480)}
                 control={methods.control}
@@ -172,7 +172,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
               itemTitle={(item) => item.bankName || ""}
             >
               <RoundedTextField
-                name="bankName"
+                name="cashInBank_bankName"
                 label="Bank Name *"
                 placeholder="Jonathan"
                 control={methods.control}
@@ -183,7 +183,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
                 }
               />
               <RoundedTextField
-                name="description"
+                name="cashInBank_description"
                 label="Description"
                 placeholder="Doe"
                 control={methods.control}
@@ -196,7 +196,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
               <div className="flex w-full justify-between gap-4">
                 <div className="flex-1">
                   <RoundedTextField
-                    name="valueDate"
+                    name="cashInBank_valueDate"
                     label="Value Date"
                     type="date"
                     control={methods.control}
@@ -209,7 +209,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
                 </div>
                 <div className="flex-1">
                   <RoundedTextField
-                    name="amount"
+                    name="cashInBank_amount"
                     label="Amount"
                     placeholder="₦ 5,028,480.00"
                     control={methods.control}
@@ -223,7 +223,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
                 </div>
               </div>
               <RoundedTextField
-                name="bankBranch"
+                name="cashInBank_bankBranch"
                 label="Bank Branch"
                 placeholder="Bank"
                 control={methods.control}
@@ -251,7 +251,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
               itemTitle={(item) => item.bankName || ""}
             >
               <RoundedTextField
-                name="bankName"
+                name="deposit_bankName"
                 label="Bank Name *"
                 placeholder="Jonathan"
                 control={methods.control}
@@ -262,7 +262,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
                 }
               />
               <RoundedTextField
-                name="description"
+                name="deposit_description"
                 label="Description"
                 placeholder="Doe"
                 control={methods.control}
@@ -278,7 +278,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
               <div className="flex w-full justify-between gap-4">
                 <div className="flex-1">
                   <RoundedTextField
-                    name="depositDate"
+                    name="deposit_depositDate"
                     label="Date Deposited"
                     type="date"
                     control={methods.control}
@@ -294,7 +294,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
                 </div>
                 <div className="flex-1">
                   <RoundedTextField
-                    name="amount"
+                    name="deposit_amount"
                     label="Amount"
                     placeholder="₦ 5,028,480.00"
                     control={methods.control}
@@ -308,7 +308,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
                 </div>
               </div>
               <RoundedTextField
-                name="location"
+                name="deposit_location"
                 label="Location"
                 placeholder="Location"
                 control={methods.control}
@@ -335,7 +335,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
               itemTitle={(item) => item.beneficiary || ""}
             >
               <RoundedTextField
-                name="beneficiary"
+                name="loan_beneficiary"
                 label="Beneficiary *"
                 placeholder="Jonathan"
                 control={methods.control}
@@ -346,7 +346,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
                 }
               />
               <RoundedTextField
-                name="memo"
+                name="loan_memo"
                 label="Memo"
                 placeholder="Doe"
                 control={methods.control}
@@ -359,7 +359,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
               <div className="flex w-full justify-between gap-4">
                 <div className="flex-1">
                   <RoundedTextField
-                    name="loanDate"
+                    name="loan_loanDate"
                     label="Date of Loan"
                     type="date"
                     control={methods.control}
@@ -372,7 +372,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
                 </div>
                 <div className="flex-1">
                   <RoundedTextField
-                    name="amount"
+                    name="loan_amount"
                     label="Amount"
                     placeholder="₦ 5,028,480.00"
                     control={methods.control}
@@ -386,7 +386,7 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
                 </div>
               </div>
               <RoundedTextField
-                name="address"
+                name="loan_address"
                 label="Beneficiary's address"
                 placeholder="Doe"
                 control={methods.control}

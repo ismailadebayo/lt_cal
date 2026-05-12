@@ -144,7 +144,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               itemTitle={(item) => item.lenderName || ""}
             >
               <RoundedTextField
-                name="lenderName"
+                name="borrowedMoney_lenderName"
                 label="Lender Name *"
                 placeholder="Jonathan"
                 control={methods.control}
@@ -158,7 +158,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
                 }
               />
               <RoundedTextField
-                name="description"
+                name="borrowedMoney_description"
                 label="Description"
                 placeholder="Doe"
                 control={methods.control}
@@ -174,7 +174,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               <div className="flex w-full justify-between gap-4">
                 <div className="flex-1">
                   <RoundedTextField
-                    name="valueDate"
+                    name="borrowedMoney_valueDate"
                     label="Value Date"
                     type="date"
                     control={methods.control}
@@ -190,7 +190,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
                 </div>
                 <div className="flex-1">
                   <RoundedTextField
-                    name="amount"
+                    name="borrowedMoney_amount"
                     label="Amount"
                     placeholder={formatPrice(5028480)}
                     control={methods.control}
@@ -223,7 +223,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               itemTitle={(item) => item.goodNames || ""}
             >
               <RoundedTextField
-                name="goodNames"
+                name="goods_goodNames"
                 label="Name of Goods *"
                 placeholder="Jonathan"
                 control={methods.control}
@@ -234,7 +234,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
                 }
               />
               <RoundedTextField
-                name="description"
+                name="goods_description"
                 label="Description"
                 placeholder="Doe"
                 control={methods.control}
@@ -247,7 +247,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               <div className="flex w-full justify-between gap-4">
                 <div className="flex-1">
                   <RoundedTextField
-                    name="dateBought"
+                    name="goods_dateBought"
                     label="Date bought"
                     type="date"
                     control={methods.control}
@@ -263,7 +263,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
                 </div>
                 <div className="flex-1">
                   <RoundedTextField
-                    name="amount"
+                    name="goods_amount"
                     label="Amount"
                     placeholder={formatPrice(5028480)}
                     control={methods.control}
@@ -277,7 +277,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
                 </div>
               </div>
               <RoundedTextField
-                name="store"
+                name="goods_store"
                 label="Store"
                 placeholder="Doe"
                 control={methods.control}
@@ -304,7 +304,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               itemTitle={(item) => item.lenderName || "Tax Due"}
             >
               <RoundedTextField
-                name="lenderName"
+                name="taxes_lenderName"
                 label="Lender Name *"
                 placeholder="Jonathan"
                 control={methods.control}
@@ -318,7 +318,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
                 }
               />
               <RoundedTextField
-                name="description"
+                name="taxes_description"
                 label="Description"
                 placeholder="Doe"
                 control={methods.control}
@@ -334,7 +334,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               <div className="flex w-full justify-between gap-4">
                 <div className="flex-1">
                   <RoundedTextField
-                    name="valueDate"
+                    name="taxes_valueDate"
                     label="Value Date"
                     type="date"
                     control={methods.control}
@@ -350,7 +350,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
                 </div>
                 <div className="flex-1">
                   <RoundedTextField
-                    name="amount"
+                    name="taxes_amount"
                     label="Amount"
                     placeholder={formatPrice(5028480)}
                     control={methods.control}
@@ -383,7 +383,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               itemTitle={(item) => item.liabilityName || ""}
             >
               <RoundedTextField
-                name="liabilityName"
+                name="rent_liabilityName"
                 label="Liability Name *"
                 placeholder="Jonathan"
                 control={methods.control}
@@ -397,7 +397,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
                 }
               />
               <RoundedTextField
-                name="description"
+                name="rent_description"
                 label="Description"
                 placeholder="Doe"
                 control={methods.control}
@@ -413,7 +413,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               <div className="flex w-full justify-between gap-4">
                 <div className="flex-1">
                   <RoundedTextField
-                    name="dateAcquired"
+                    name="rent_dateAcquired"
                     label="Date Acquired"
                     type="date"
                     control={methods.control}
@@ -429,7 +429,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
                 </div>
                 <div className="flex-1">
                   <RoundedTextField
-                    name="liabilityValue"
+                    name="rent_liabilityValue"
                     label="Value of Liability"
                     placeholder={formatPrice(5028480)}
                     control={methods.control}
@@ -446,7 +446,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
                 </div>
               </div>
               <RoundedTextField
-                name="liabilityLocation"
+                name="rent_liabilityLocation"
                 label="Liability Location"
                 placeholder="Doe"
                 control={methods.control}
@@ -483,7 +483,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               itemTitle={(item) => item.liabilityName || ""}
             >
               <RoundedTextField
-                name="liabilityName"
+                name="otherBills_liabilityName"
                 label="Liability Name *"
                 placeholder="Jonathan"
                 control={methods.control}
@@ -497,7 +497,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
                 }
               />
               <RoundedTextField
-                name="description"
+                name="otherBills_description"
                 label="Description"
                 placeholder="Doe"
                 control={methods.control}
@@ -513,7 +513,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               <div className="flex w-full justify-between gap-4">
                 <div className="flex-1">
                   <RoundedTextField
-                    name="dateAcquired"
+                    name="otherBills_dateAcquired"
                     label="Date Acquired"
                     type="date"
                     control={methods.control}
@@ -529,7 +529,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
                 </div>
                 <div className="flex-1">
                   <RoundedTextField
-                    name="liabilityValue"
+                    name="otherBills_liabilityValue"
                     label="Value of Liability"
                     placeholder={formatPrice(5028480)}
                     control={methods.control}
@@ -546,7 +546,7 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
                 </div>
               </div>
               <RoundedTextField
-                name="liabilityLocation"
+                name="otherBills_liabilityLocation"
                 label="Liability Location"
                 placeholder="Doe"
                 control={methods.control}
