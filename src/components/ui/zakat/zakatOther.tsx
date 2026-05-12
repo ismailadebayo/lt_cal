@@ -105,7 +105,10 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (assetSection.handleUpdate()) setExpandedPanel(null);
+                if (assetSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), asset_name: "", asset_description: "", asset_dateAcquired: "", asset_value: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={assetSection.data}
               onDelete={assetSection.handleDelete}
@@ -175,8 +178,10 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (tradeInventorySection.handleUpdate())
+                if (tradeInventorySection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), tradeInventory_name: "", tradeInventory_description: "", tradeInventory_dateAcquired: "", tradeInventory_value: "" });
                   setExpandedPanel(null);
+                }
               }}
               data={tradeInventorySection.data}
               onDelete={tradeInventorySection.handleDelete}
@@ -255,7 +260,10 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (otherAssetsSection.handleUpdate()) setExpandedPanel(null);
+                if (otherAssetsSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), otherAssets_name: "", otherAssets_description: "", otherAssets_dateAcquired: "", otherAssets_value: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={otherAssetsSection.data}
               onDelete={otherAssetsSection.handleDelete}

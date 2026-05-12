@@ -136,7 +136,10 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (cashSection.handleUpdate()) setExpandedPanel(null);
+                if (cashSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), cashInHand_amount: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={cashSection.data}
               onDelete={cashSection.handleDelete}
@@ -164,7 +167,10 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (bankSection.handleUpdate()) setExpandedPanel(null);
+                if (bankSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), cashInBank_bankName: "", cashInBank_description: "", cashInBank_valueDate: "", cashInBank_amount: "", cashInBank_bankBranch: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={bankSection.data}
               onDelete={bankSection.handleDelete}
@@ -243,7 +249,10 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (depositSection.handleUpdate()) setExpandedPanel(null);
+                if (depositSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), deposit_bankName: "", deposit_description: "", deposit_depositDate: "", deposit_amount: "", deposit_location: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={depositSection.data}
               onDelete={depositSection.handleDelete}
@@ -327,7 +336,10 @@ const ZakatCash: React.FC<ZakatCashProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (loanSection.handleUpdate()) setExpandedPanel(null);
+                if (loanSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), loan_beneficiary: "", loan_memo: "", loan_loanDate: "", loan_amount: "", loan_address: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={loanSection.data}
               onDelete={loanSection.handleDelete}

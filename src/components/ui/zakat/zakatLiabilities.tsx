@@ -136,7 +136,10 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (borrowedMoneySection.handleUpdate()) setExpandedPanel(null);
+                if (borrowedMoneySection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), borrowedMoney_lenderName: "", borrowedMoney_description: "", borrowedMoney_valueDate: "", borrowedMoney_amount: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={borrowedMoneySection.data}
               onDelete={borrowedMoneySection.handleDelete}
@@ -215,7 +218,10 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (goodsSection.handleUpdate()) setExpandedPanel(null);
+                if (goodsSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), goods_goodNames: "", goods_description: "", goods_dateBought: "", goods_amount: "", goods_store: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={goodsSection.data}
               onDelete={goodsSection.handleDelete}
@@ -296,7 +302,10 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (taxesDueSection.handleUpdate()) setExpandedPanel(null);
+                if (taxesDueSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), taxes_lenderName: "", taxes_description: "", taxes_valueDate: "", taxes_amount: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={taxesDueSection.data}
               onDelete={taxesDueSection.handleDelete}
@@ -375,7 +384,10 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (rentDueSection.handleUpdate()) setExpandedPanel(null);
+                if (rentDueSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), rent_liabilityName: "", rent_description: "", rent_dateAcquired: "", rent_liabilityValue: "", rent_liabilityLocation: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={rentDueSection.data}
               onDelete={rentDueSection.handleDelete}
@@ -475,7 +487,10 @@ const ZakatLiabilities: React.FC<ZakatLiabilitiesProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (otherBillsSection.handleUpdate()) setExpandedPanel(null);
+                if (otherBillsSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), otherBills_liabilityName: "", otherBills_description: "", otherBills_dateAcquired: "", otherBills_liabilityValue: "", otherBills_liabilityLocation: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={otherBillsSection.data}
               onDelete={otherBillsSection.handleDelete}

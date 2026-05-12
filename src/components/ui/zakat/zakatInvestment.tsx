@@ -114,7 +114,10 @@ const ZakatInvestment: React.FC<ZakatInvestmentProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (sharesSection.handleUpdate()) setExpandedPanel(null);
+                if (sharesSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), shares_name: "", shares_description: "", shares_date: "", shares_value: "", shares_location: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={sharesSection.data}
               onDelete={sharesSection.handleDelete}
@@ -192,7 +195,10 @@ const ZakatInvestment: React.FC<ZakatInvestmentProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (pensionsSection.handleUpdate()) setExpandedPanel(null);
+                if (pensionsSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), pensions_name: "", pensions_description: "", pensions_date: "", pensions_value: "", pensions_location: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={pensionsSection.data}
               onDelete={pensionsSection.handleDelete}
@@ -273,7 +279,10 @@ const ZakatInvestment: React.FC<ZakatInvestmentProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (mutualFundsSection.handleUpdate()) setExpandedPanel(null);
+                if (mutualFundsSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), mutualFunds_name: "", mutualFunds_description: "", mutualFunds_date: "", mutualFunds_value: "", mutualFunds_location: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={mutualFundsSection.data}
               onDelete={mutualFundsSection.handleDelete}
@@ -363,8 +372,10 @@ const ZakatInvestment: React.FC<ZakatInvestmentProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (otherInvestmentsSection.handleUpdate())
+                if (otherInvestmentsSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), otherInvestments_name: "", otherInvestments_description: "", otherInvestments_date: "", otherInvestments_value: "", otherInvestments_location: "" });
                   setExpandedPanel(null);
+                }
               }}
               data={otherInvestmentsSection.data}
               onDelete={otherInvestmentsSection.handleDelete}
@@ -457,7 +468,10 @@ const ZakatInvestment: React.FC<ZakatInvestmentProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (realEstateSection.handleUpdate()) setExpandedPanel(null);
+                if (realEstateSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), realEstate_name: "", realEstate_description: "", realEstate_date: "", realEstate_value: "", realEstate_location: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={realEstateSection.data}
               onDelete={realEstateSection.handleDelete}
