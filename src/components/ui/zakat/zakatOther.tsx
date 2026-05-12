@@ -105,7 +105,10 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (assetSection.handleUpdate()) setExpandedPanel(null);
+                if (assetSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), asset_name: "", asset_description: "", asset_dateAcquired: "", asset_value: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={assetSection.data}
               onDelete={assetSection.handleDelete}
@@ -113,7 +116,7 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
               itemTitle={(item) => item.name || ""}
             >
               <RoundedTextField
-                name="name"
+                name="asset_name"
                 label="Asset Name *"
                 placeholder="Gold Ring"
                 control={methods.control}
@@ -124,7 +127,7 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
                 }
               />
               <RoundedTextField
-                name="description"
+                name="asset_description"
                 label="Description"
                 placeholder="Doe"
                 control={methods.control}
@@ -137,7 +140,7 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
               <div className="flex w-full justify-between gap-4">
                 <div className="flex-1">
                   <RoundedTextField
-                    name="dateAcquired"
+                    name="asset_dateAcquired"
                     label="Date Acquired"
                     type="date"
                     control={methods.control}
@@ -153,7 +156,7 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
                 </div>
                 <div className="flex-1">
                   <RoundedTextField
-                    name="value"
+                    name="asset_value"
                     label="Value of asset"
                     placeholder={formatPrice(5028480)}
                     control={methods.control}
@@ -175,8 +178,10 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (tradeInventorySection.handleUpdate())
+                if (tradeInventorySection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), tradeInventory_name: "", tradeInventory_description: "", tradeInventory_dateAcquired: "", tradeInventory_value: "" });
                   setExpandedPanel(null);
+                }
               }}
               data={tradeInventorySection.data}
               onDelete={tradeInventorySection.handleDelete}
@@ -184,7 +189,7 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
               itemTitle={(item) => item.name || ""}
             >
               <RoundedTextField
-                name="name"
+                name="tradeInventory_name"
                 label="Asset Name *"
                 placeholder="Inventory Item"
                 control={methods.control}
@@ -198,7 +203,7 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
                 }
               />
               <RoundedTextField
-                name="description"
+                name="tradeInventory_description"
                 label="Description"
                 placeholder="Description"
                 control={methods.control}
@@ -214,7 +219,7 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
               <div className="flex w-full justify-between gap-4">
                 <div className="flex-1">
                   <RoundedTextField
-                    name="dateAcquired"
+                    name="tradeInventory_dateAcquired"
                     label="Date Acquired"
                     type="date"
                     control={methods.control}
@@ -230,7 +235,7 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
                 </div>
                 <div className="flex-1">
                   <RoundedTextField
-                    name="value"
+                    name="tradeInventory_value"
                     label="Value of asset"
                     placeholder={formatPrice(5028480)}
                     control={methods.control}
@@ -255,7 +260,10 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
               onToggle={handleAccordionToggle}
               onClose={() => setExpandedPanel(null)}
               onUpdate={() => {
-                if (otherAssetsSection.handleUpdate()) setExpandedPanel(null);
+                if (otherAssetsSection.handleUpdate()) {
+                  methods.reset({ ...methods.getValues(), otherAssets_name: "", otherAssets_description: "", otherAssets_dateAcquired: "", otherAssets_value: "" });
+                  setExpandedPanel(null);
+                }
               }}
               data={otherAssetsSection.data}
               onDelete={otherAssetsSection.handleDelete}
@@ -263,7 +271,7 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
               itemTitle={(item) => item.name || ""}
             >
               <RoundedTextField
-                name="name"
+                name="otherAssets_name"
                 label="Asset Name *"
                 placeholder="Other Asset"
                 control={methods.control}
@@ -274,7 +282,7 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
                 }
               />
               <RoundedTextField
-                name="description"
+                name="otherAssets_description"
                 label="Description"
                 placeholder="Doe"
                 control={methods.control}
@@ -290,7 +298,7 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
               <div className="flex w-full justify-between gap-4">
                 <div className="flex-1">
                   <RoundedTextField
-                    name="dateAcquired"
+                    name="otherAssets_dateAcquired"
                     label="Date Acquired"
                     type="date"
                     control={methods.control}
@@ -306,7 +314,7 @@ const ZakatOther: React.FC<ZakatOtherProps> = ({
                 </div>
                 <div className="flex-1">
                   <RoundedTextField
-                    name="value"
+                    name="otherAssets_value"
                     label="Value of asset"
                     placeholder={formatPrice(5028480)}
                     control={methods.control}
