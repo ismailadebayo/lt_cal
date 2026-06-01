@@ -151,15 +151,15 @@ const DashboardPage = () => {
                 icon="/assets/images/zakatIcon.png"
                 title="Zakat"
                 afterBreak="Calculator"
-                description="Compute and manage your Zakat donation."
+                description="Calculate Your Zakat Obligations."
                 to="/calculators/zakat"
                 isMobile={isMobile}
               />
               <ActionCard
                 icon="/assets/images/calculators.png"
                 title="Financial "
-                afterBreak="Health Plan Calculator"
-                description="Assess your spending pattern by updating your income and expenses."
+                afterBreak="Health Planner"
+                description="Track Your Income and Spending."
                 to="/calculators/financial-health-plan"
                 isMobile={isMobile}
               />
@@ -173,9 +173,9 @@ const DashboardPage = () => {
               />
               <ActionCard
                 icon="/assets/images/calNetWorth.png"
-                title="Calculate"
-                afterBreak="your Networth"
-                description="Compute and see how your finances are performing."
+                title="Networth"
+                afterBreak="Calculator"
+                description="Get a clear view of your assets, liabilities, and overall financial health."
                 to="/calculators/net-worth"
                 isMobile={isMobile}
               />

@@ -116,7 +116,7 @@ const FinancialHealthPlan = () => {
 
   return (
     <CalculatorLayout
-      title="Financial Health Calculator"
+      title="Financial Health Planner"
       steps={steps}
       activeStepIndex={activeStep - 1}
       handleBack={handleBack}

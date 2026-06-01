@@ -32,7 +32,7 @@ const NetWorthCard: React.FC<NetWorthCardProps> = ({ amount, isMobile }) => {
         <div className="relative z-20 h-full flex items-center justify-between p-4">
           <div className="flex flex-col justify-between h-full py-2">
             <div>
-              <p className="text-xs font-medium mb-2">Your net worth</p>
+              <p className="text-xs font-medium mb-2">Your networth</p>
               <div className="flex items-center gap-2">
                 <h1 className="text-2xl font-bold">{displayAmount}</h1>
                 <button
@@ -125,7 +125,7 @@ const NetWorthCard: React.FC<NetWorthCardProps> = ({ amount, isMobile }) => {
       <div className="relative z-20 h-full flex justify-between p-6 lg:p-8">
         <div className="flex flex-col justify-between h-full">
           <div>
-            <p className="text-base font-medium mb-4">Your net worth</p>
+            <p className="text-base font-medium mb-4">Your networth</p>
             <h1 className="text-4xl lg:text-5xl font-bold">{displayAmount}</h1>
           </div>
 
@@ -149,7 +149,7 @@ const NetWorthCard: React.FC<NetWorthCardProps> = ({ amount, isMobile }) => {
             onClick={toggleVisibility}
             className="bg-white/40 backdrop-blur-sm hover:bg-white/50 text-white rounded-full px-4 py-2 text-sm font-light shadow-md cursor-pointer transition-all select-none"
           >
-            {isHidden ? "Show Net Worth" : "Hide Net Worth"}
+            {isHidden ? "Show Networth" : "Hide Networth"}
           </div>
           <img
             src="/assets/images/moneyBag.svg"

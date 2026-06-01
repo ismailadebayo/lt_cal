@@ -23,11 +23,11 @@ const MobileNetWorthOptions: React.FC<MobileNetWorthOptionsProps> = ({
       />
 
       <h1 className="text-[28px] font-bold text-[#BF0401] mb-4 leading-tight">
-        Assess your Net worth!
+        Assess your Networth!
       </h1>
 
       <p className="text-[16px] text-[#505050] mb-8 leading-relaxed">
-        Your net worth is the value of your total assets after deducting all your liabilities. Click the start button when ready
+        Your networth is the value of your total assets after deducting all your liabilities. Click the start button when ready
       </p>
 
       <div className="w-full">
