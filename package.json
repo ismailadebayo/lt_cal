@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
+    "build:debug-prerender": "next build --debug-prerender",
     "start": "next start",
     "lint": "next lint",
     "export": "next export"
